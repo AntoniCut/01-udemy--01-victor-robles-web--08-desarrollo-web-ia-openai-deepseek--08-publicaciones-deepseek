@@ -104,12 +104,16 @@ const getPostDataFromRequest = (req) => {
     /**  -----  `Preferencias del usuario para la publicacion`  ----- */
     const userPreferences = body?.userPreferences?.trim() || '';
 
+    /**  -----  `Indica si se debe generar una publicacion aleatoria`  ----- */
+    const random = body?.random === true;
+
     /** @type {PublicacionRequest} */
     const publicacion = {
-        userPreferences
+        userPreferences,
+        random
     };
 
-    //  -----  Retorna las preferencias del usuario normalizadas  -----
+    //  -----  Retorna los datos normalizados  -----
     return publicacion;
 
 };
@@ -120,7 +124,7 @@ const getPostDataFromRequest = (req) => {
  * --------------------------------------------
  * -----  `validatePostData(data, res)`  -----
  * --------------------------------------------
- * - Valida que userPreferences exista y no este vacio.
+ * - Valida que la solicitud sea valida: bien con userPreferences no vacio, o bien con random activado.
  * @param {PublicacionRequest} data - Datos a validar
  * @param {express.Response} res - Respuesta HTTP de Express
  * @returns {boolean} - `true` si los datos son validos, `false` en caso contrario
@@ -128,13 +132,13 @@ const getPostDataFromRequest = (req) => {
 
 const validatePostData = (data, res) => {
 
-    //  -----  Valida que las preferencias del usuario existan y no esten vacias  -----
-    if (data.userPreferences)
+    //  -----  Valida que se generara una publicacion aleatoria o que existan preferencias del usuario  -----
+    if (data.random || data.userPreferences)
         return true;
 
     //  -----  Responde con error 400 si falta el parametro requerido  -----
     res.status(400).json({
-        error: 'Falta el parametro: userPreferences'
+        error: 'Falta el parametro: userPreferences o random'
     });
 
     //  -----  Retorna false para indicar que los datos no son validos  -----
@@ -149,6 +153,7 @@ const validatePostData = (data, res) => {
  * -----  `buildPostPrompts(data)`  -----
  * -------------------------------------------
  * - Construye los prompts para el modelo de publicacion usando los datos de la solicitud.
+ * - Si `data.random` es true, genera un prompt para una publicacion aleatoria sin preferencias del usuario.
  * @param {PublicacionRequest} data - Datos de publicacion
  * @returns {PublicacionPrompts} - Prompts construidos para el modelo de publicacion
  */
@@ -173,8 +178,10 @@ const buildPostPrompts = (data) => {
         RECORDATORIO IMPORTANTE: Nunca, Nunca debes generar un texto de las de 177 caracteres.
     `;
 
-    /** @type {string} - `Prompt del usuario: preferencias del usuario` */
-    const promptUser = `Genera un texto de una de estas temáticas, creativo y diferente: ${data.userPreferences}`;
+    /** @type {string} - `Prompt del usuario: preferencias del usuario o temática aleatoria` */
+    const promptUser = data.random
+        ? 'Genera una publicación creativa sobre un tema aleatorio que tú elijas. Sorprende al usuario.'
+        : `Genera un texto de una de estas temáticas, creativo y diferente: ${data.userPreferences}`;
 
 
     /** @type {PublicacionPrompts} */

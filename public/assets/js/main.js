@@ -69,11 +69,12 @@
      * @async
      * - Realiza la petición a la API de publicación y retorna el texto generado.
      * @param {string} userPreferences - `preferencias del usuario para generar la publicación`
+     * @param {boolean} [random=false] - `true para generar una publicación aleatoria sin preferencias del usuario`
      * @returns {Promise<string>} - Texto generado para la publicación.
      * @throws {Error} - Lanza un error si la API falla o no devuelve una publicación válida.
      */
 
-    const fetchPost = async (userPreferences) => {
+    const fetchPost = async (userPreferences, random = false) => {
 
         /**  -----  `Petición asincrónica a la API de publicación`  ----- */
         const response = await fetch(`${base}/api/generate-post`, {
@@ -86,9 +87,10 @@
                 'Content-Type': 'application/json'
             },
 
-            //  -----  Cuerpo de la solicitud con las preferencias del usuario  -----
+            //  -----  Cuerpo de la solicitud con las preferencias del usuario y/o el flag aleatorio  -----
             body: JSON.stringify({
-                userPreferences
+                userPreferences,
+                random
             })
 
         });
@@ -145,7 +147,7 @@
             return;
 
         //  -----  Extraer las preferencias del usuario  -----
-        const { userPreferences } = publicacion;
+        const { userPreferences = '' } = publicacion;
 
 
         //  -----  Intentar generar la publicación usando la API  -----
@@ -202,6 +204,76 @@
 
 
     /**
+     * -----------------------------------------
+     * -----  `generateRandomPublish()`  -----
+     * -----------------------------------------
+     * @async
+     * - Genera una publicación aleatoria (sin preferencias del usuario) utilizando la API de publicación.
+     * - Conserva el contenido actual del textarea y añade la nueva publicación al final.
+     * - Muestra un mensaje "Generando..." con animación de puntos mientras se espera la respuesta.
+     * @returns {Promise<void>} - No devuelve ningún valor, pero concatena el texto generado al final del textarea.
+     * @throws {Error} - Lanza un error si ocurre algún problema durante la generación.
+     */
+
+    const generateRandomPublish = async () => {
+
+        if (!$textarea)
+            return;
+
+        /** @type {string} - `contenido actual del textarea que se debe conservar` */
+        const currentContent = $textarea.value.trim();
+
+        //  -----  Intentar generar la publicación aleatoria usando la API  -----
+        try {
+
+            /** @type {number} - `contador de puntos para la animación de "Generando..."` */
+            let dots = 1;
+
+            /** @type {ReturnType<typeof setInterval> | undefined} - `intervalo que actualiza los puntos del mensaje "Generando..."` */
+            const typingInterval = setInterval(() => {
+
+                //  -----  Ciclar entre 1, 2 y 3 puntos  -----
+                dots = (dots % 3) + 1;
+
+                //  -----  Actualizar el textarea conservando el contenido previo y añadiendo "Generando..."  -----
+                $textarea.value = currentContent
+                    ? `${currentContent}\n\nGenerando${'.'.repeat(dots)}`
+                    : `Generando${'.'.repeat(dots)}`;
+
+            }, 500);
+
+
+            /**  -----  Generar la publicación aleatoria usando la API de publicación  -----  */
+            const generateText = await fetchPost('', true);
+
+
+            //  -----  Detener la animación de "Generando..."  -----
+            clearInterval(typingInterval);
+
+
+            //  -----  Concatenar el texto generado al final del contenido previo  -----
+            $textarea.value = currentContent
+                ? `${currentContent}\n\n${generateText}`
+                : generateText;
+
+        }
+
+        //  -----  Manejo de errores  -----
+        catch (error) {
+
+            console.error('Error al generar la publicación aleatoria:', error);
+            alert('Ocurrió un error al generar la publicación aleatoria. Por favor, intenta nuevamente.');
+
+            //  -----  Restaurar el contenido previo del textarea si ocurre un error  -----
+            $textarea.value = currentContent;
+
+        }
+
+    };
+
+
+
+    /**
      * ---------------------------------
      * -----  `appendPublish()`  -----
      * ---------------------------------
@@ -250,7 +322,8 @@
 
 
     //  -----  Agregar evento click al botón de inteligencia artificial  -----
-    $btnIA?.addEventListener('click', generatePublish);
+    //  -----  Genera una publicación aleatoria y la añade al final del textarea  -----
+    $btnIA?.addEventListener('click', generateRandomPublish);
 
 
     //  -----  Agregar evento keydown al textarea para detectar Enter  -----

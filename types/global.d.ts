@@ -40,7 +40,10 @@ declare global {
     type PublicacionRequest = {
 
         /**  `-----  Preferencias del usuario para generar la publicación  -----`  */
-        userPreferences: string
+        userPreferences?: string
+
+        /**  `-----  Indica si se debe generar una publicación aleatoria (sin preferencias del usuario)  -----`  */
+        random?: boolean
     }
 
 
