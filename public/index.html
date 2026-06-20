@@ -1,0 +1,141 @@
+<!--  
+    *  ---------------------------------------------  *
+    *  -----  /index.html  /public/index.html  -----  *
+    *  ---------------------------------------------  *
+-->
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="./assets/img/stars-16x16.png" />
+    <title> Widget de Publicaciones Sintéticas - DeepSeek </title>
+
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script src="./assets/js/main.js" defer> </script>
+
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+
+        <header class="layout__header-project">
+
+            <h1 class="header__title-project">
+                Desarrollo Web con IA
+            </h1>
+
+            <div class="header__tech-stack">
+                
+                <div class="tech-item">
+                    <img src="./assets/img/openai-platform.svg" alt="OpenAI" class="tech-icon">
+                    <span class="tech-name"> OpenAI </span>
+                </div>
+                
+                <div class="tech-item">
+                    <img src="./assets/img/deepseek.png" alt="DeepSeek" class="tech-icon">
+                    <span class="tech-name"> DeepSeek </span>
+                </div>
+
+                <div class="tech-item tech-item--separator">
+                    <!--  -----  Separador  -----  -->  
+                </div>
+                
+                <div class="tech-item">
+                    <img src="./assets/img/javascript.svg" alt="JavaScript" class="tech-icon">
+                    <span class="tech-name"> JavaScript </span>
+                </div>
+                
+                <div class="tech-item">
+                    <img src="./assets/img/nodejs-icon.ico" alt="NodeJS" class="tech-icon">
+                    <span class="tech-name"> NodeJS </span>
+                </div>
+
+                <div class="tech-item">
+                    <img src="./assets/img/express.png" alt="Express" class="tech-icon">
+                    <span class="tech-name"> Express </span>
+                </div>
+
+                <div class="tech-item tech-item--separator">
+                    <!--  -----  Separador  -----  -->  
+                </div>
+
+                <div class="tech-item">
+                    <img src="./assets/img/github.svg" alt="GitHub" class="tech-icon">
+                    <span class="tech-name"> GitHub </span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!--  -----  Layout del Widget  -----  -->
+        <div class="layout__widget">
+
+            <!--  ----  Header  -----   -->
+            <header class="widget__header">
+
+                <!--  -----  Ícono del Header  -----  -->
+                <img 
+                    class="header__icon" 
+                    src="./assets/img/stars-40x40.avif" 
+                    alt="Ícono de Estrella"
+                >
+
+                <!--  -----  Título del Header  -----  -->
+                <h2 class="header__title"> 
+                    Generar Publicaciones - DeepSeek
+                </h2>
+
+            </header>
+
+
+            <!--  ----  Main  -----   -->
+            <main class="widget__main">
+
+                <!--  -----  Área de texto  -----  -->
+                <textarea 
+                    class="widget__textarea" 
+                    placeholder="Escribe algo..." 
+                    maxlength="177"
+                ></textarea>
+
+                <!--  -----  Botones  -----  -->
+                <div class="widget__buttons">
+
+                    <!--  -----  Botón de IA  -----  -->
+                    <button class="widget__button widget__button--ia"> 
+                        ★
+                    </button>
+
+                    <!--  -----  Botón de Publicar  -----  -->
+                    <button class="widget__button widget__button--publish"> 
+                        Publicar
+                    </button>
+
+                </div>
+
+                <!--  -----  Sección de Publicaciones  -----  -->
+                <section class="widget__posts">
+
+
+                </section>
+               
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
